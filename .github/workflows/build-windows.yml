@@ -1,0 +1,62 @@
+name: build-windows
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # tsc -b && vite build: the same bundle the Electron window loads and the
+      # PWA serves, so one build feeds both deliverables.
+      - name: Type-check and build the web bundle
+        run: npm run build
+
+      # --publish never: on a tag build electron-builder otherwise tries to
+      # publish and fails. The release step below publishes.
+      - name: Package Setup + Portable
+        run: npx electron-builder --win nsis portable --x64 --publish never
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Zip the PWA build
+        shell: bash
+        run: |
+          set -e
+          cd dist
+          zip -qr "../Nitro-Base-PWA-${GITHUB_REF_NAME#v}.zip" .
+          cd ..
+          ls -l Nitro-Base-PWA-*.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nitro-base-windows
+          path: |
+            release/*.exe
+            Nitro-Base-PWA-*.zip
+          if-no-files-found: error
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*.exe
+            Nitro-Base-PWA-*.zip
+          draft: false
