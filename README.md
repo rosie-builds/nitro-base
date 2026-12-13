@@ -110,3 +110,31 @@ node scripts/e2e.mjs
 - **Edge Function listing** on Supabase Cloud needs a Management token (Settings → Management token). A self-hosted stack has no listing endpoint, so functions are added by name and invoked from the console.
 - **Realtime subscriptions**, database backups from inside the app, and migration diffs are not in this version.
 - The AI layer writes SQL only. It never runs anything without you pressing Run.
+
+## لقطات مختارة | Screenshots
+
+الصور مأخوذة من بيئة اختبار محلية وبيانات تجريبية.
+
+![نظرة عامة](screenshots/02-overview.png)
+*نظرة عامة على حالة المشروع والجداول.*
+
+![استدعاء الدالة](screenshots/03-tables.png)
+*استدعاء دالة ضمن سير العمل.*
+
+![نتائج SQL](screenshots/08-sql-results.png)
+*تشغيل الاستعلامات وعرض النتائج.*
+
+![مساعد SQL الذكي](screenshots/10-ai-plan.png)
+*اقتراح SQL قبل تشغيله.*
+
+![تنفيذ SQL](screenshots/11-ai-ran.png)
+*تنفيذ SQL بعد المراجعة.*
+
+![الإشعارات](screenshots/12-tables-after-ai.png)
+*صفحة الإشعارات في حالتها الفارغة.*
+
+![المراقبة](screenshots/19-watchers.png)
+*استعلامات المراقبة المتكررة.*
+
+![واجهة الهاتف](screenshots/26-mobile-ar.png)
+*عرض الواجهة على الهاتف.*
